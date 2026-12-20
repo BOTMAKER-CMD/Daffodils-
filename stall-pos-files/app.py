@@ -343,7 +343,7 @@ app.add_api_route("/labels", page("labels.html", True), methods=["GET"])
 app.add_api_route("/receipt/{sale_id}", page("receipt.html", True), methods=["GET"])
 
 
-@app.get("/healthz")
+@app.api_route("/healthz", methods=["GET", "HEAD"])
 def healthz():
     try:
         ensure_db()
