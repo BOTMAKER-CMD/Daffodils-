@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff login</title>
+<link rel="stylesheet" href="/static/app.css?v=2">
+</head>
+<body>
+<div class="login-box">
+  <div class="card">
+    <div class="card-head">
+      <div class="brand"><span class="dot"></span><span data-stall-name>Stall</span></div>
+    </div>
+    <div class="card-body">
+      <p class="muted small" style="margin-top:0">Staff only. Enter the stall PIN.</p>
+      <form id="pinForm">
+        <label class="field">
+          <span>PIN</span>
+          <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="4-digit PIN" autofocus>
+        </label>
+        <button class="btn primary big" type="submit">Log in</button>
+      </form>
+      <p class="tiny muted" style="margin-bottom:0">Customers do not need this. They use the stall QR code.</p>
+    </div>
+  </div>
+  <p class="center tiny muted">Stall POS <span data-version></span></p>
+</div>
+<div id="toast"></div>
+<script src="/static/common.js?v=2"></script>
+<script>
+  loadConfig();
+  // Only ever bounce back to a page on this site — never to another domain.
+  const asked = new URLSearchParams(location.search).get("next") || "/counter";
+  const next = /^\/(?!\/)/.test(asked) ? asked : "/counter";
+  const form = $("#pinForm");
+  const btn = form.querySelector("button[type=submit]");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (btn.disabled) return;
+    btn.disabled = true;
+    btn.textContent = "Checking…";
+    try {
+      await api("/api/login", { method: "POST", body: { pin: $("#pin").value } });
+      location.href = next;
+    } catch (err) {
+      toast(err.message, "err");
+      $("#pin").value = "";
+      $("#pin").focus();
+      btn.disabled = false;
+      btn.textContent = "Log in";
+    }
+  });
+</script>
+</body>
+</html>

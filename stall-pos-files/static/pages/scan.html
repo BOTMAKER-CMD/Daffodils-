@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Scan · Stall POS</title>
+<link rel="stylesheet" href="/static/app.css?v=2">
+</head>
+<body>
+
+<header class="topbar" id="topbar"></header>
+
+<main class="wrap" style="padding-bottom:110px">
+
+  <div class="card">
+    <div class="card-head">
+      <h2>Scan item QR</h2>
+      <span class="badge" id="camState">camera off</span>
+    </div>
+    <div class="card-body">
+      <div id="reader">
+        <video id="video" playsinline muted></video>
+        <div class="scan-frame"></div>
+        <div id="camMsg" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#fff;font-size:13.5px;background:rgba(17,24,39,.72)">
+          Tap “Start camera” and point it at the QR label on the item.
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn primary" id="startBtn" style="flex:1">Start camera</button>
+        <button class="btn" id="stopBtn" disabled>Stop</button>
+      </div>
+      <div id="scanMsg" class="small muted" style="margin-top:8px;min-height:18px"></div>
+
+      <label class="field" style="margin-top:10px">
+        <span>Or type the item code</span>
+        <div class="row">
+          <input id="manual" placeholder="P001" autocomplete="off" autocapitalize="characters">
+          <button class="btn" id="manualBtn">Add</button>
+        </div>
+      </label>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <div class="card-head">
+      <h2>This bill</h2>
+      <button class="btn sm ghost" id="clearBtn">Clear</button>
+    </div>
+    <div class="card-body">
+      <div id="cart" class="small muted">Nothing scanned yet.</div>
+      <div class="total-row">
+        <span class="t">Total</span>
+        <span class="v" id="cartTotal">₹0.00</span>
+      </div>
+    </div>
+  </div>
+
+  <details class="card" style="margin-top:14px">
+    <summary style="padding:12px 14px;cursor:pointer;font-weight:600;font-size:14px">Tap to add instead</summary>
+    <div class="card-body" style="border-top:1px solid var(--line)">
+      <div class="tiles" id="tiles"><p class="muted small">Loading…</p></div>
+    </div>
+  </details>
+
+  <p class="center tiny muted" style="margin-top:16px">Sales appear on the laptop counter automatically &middot; Stall POS <span data-version></span></p>
+</main>
+
+<div class="no-print" style="position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px">
+  <button class="btn primary big" id="payBtn" disabled>Complete sale</button>
+</div>
+
+<div id="toast"></div>
+<script src="/static/jsqr.js?v=2"></script>
+<script src="/static/common.js?v=2"></script>
+<script src="/static/scan.js?v=2"></script>
+</body>
+</html>

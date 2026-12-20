@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our stall</title>
+<meta name="description" content="Menu and reviews for our school stall.">
+<meta name="theme-color" content="#0f766e">
+<link rel="stylesheet" href="/static/app.css?v=2">
+<style>
+  body { background: #fbfaf8; }
+  .hero { background: #fff; border-bottom: 1px solid var(--line); }
+  .hero .badge { margin-bottom: 8px; }
+  .rate-sum { display: flex; align-items: center; gap: 10px; }
+  .rate-sum .big { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap narrow" style="padding-bottom:0">
+    <span class="badge ok" data-house-name></span>
+    <h1 data-stall-name>Our stall</h1>
+    <p>Freshly made, served hot. Scan, order, enjoy — and tell us how we did.</p>
+  </div>
+</header>
+
+<main class="wrap narrow">
+
+  <noscript>
+    <div class="card" style="margin-top:16px">
+      <div class="card-body">
+        <p class="small" style="margin:0">Turn on JavaScript to see the menu and leave a review.</p>
+      </div>
+    </div>
+  </noscript>
+
+  <section class="card" style="margin-top:16px">
+    <div class="card-head">
+      <h2>Today's menu</h2>
+      <span class="small muted" id="menuCount"></span>
+    </div>
+    <div class="card-body" id="menu" style="padding-top:6px;padding-bottom:6px">
+      <p class="muted small">Loading…</p>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <div class="card-head">
+      <h2>Leave a review</h2>
+      <span class="small muted">Takes 20 seconds</span>
+    </div>
+    <div class="card-body">
+      <form id="reviewForm">
+        <label class="field">
+          <span>Your rating</span>
+          <div class="stars" id="stars" role="group" aria-label="Rating">
+            <button type="button" data-v="1" aria-label="1 star">&#9733;</button>
+            <button type="button" data-v="2" aria-label="2 stars">&#9733;</button>
+            <button type="button" data-v="3" aria-label="3 stars">&#9733;</button>
+            <button type="button" data-v="4" aria-label="4 stars">&#9733;</button>
+            <button type="button" data-v="5" aria-label="5 stars">&#9733;</button>
+          </div>
+        </label>
+        <label class="field">
+          <span>Name (optional)</span>
+          <input id="rName" maxlength="40" placeholder="Your name">
+        </label>
+        <label class="field">
+          <span>What did you think?</span>
+          <textarea id="rComment" rows="3" maxlength="400" placeholder="The brownies were great, service was quick…"></textarea>
+        </label>
+        <button class="btn primary big" type="submit" id="submitReview">Post review</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <div class="card-head">
+      <h2>What people said</h2>
+      <div class="rate-sum small">
+        <span class="big" id="avg">–</span>
+        <span class="muted"><span id="avgStars"></span><br><span id="revCount">no reviews yet</span></span>
+      </div>
+    </div>
+    <div class="card-body" id="reviews" style="padding-top:4px">
+      <p class="muted small">Loading…</p>
+    </div>
+  </section>
+
+  <p class="center tiny muted" style="margin:22px 0 0">
+    <span data-stall-name></span> &middot; Stall POS <span data-version></span>
+  </p>
+</main>
+
+<div id="toast"></div>
+<script src="/static/common.js?v=2"></script>
+<script src="/static/public.js?v=2"></script>
+</body>
+</html>

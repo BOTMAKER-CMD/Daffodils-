@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR labels · Stall POS</title>
+<link rel="stylesheet" href="/static/app.css?v=2">
+</head>
+<body>
+
+<header class="topbar" id="topbar"></header>
+
+<main class="wrap">
+  <div class="card no-print">
+    <div class="card-body row" style="flex-wrap:wrap">
+      <div>
+        <h2>Stick one label on each product (or on the tray / price card)</h2>
+        <p class="small muted" style="margin:4px 0 0">Print, cut, stick. The phone scanner reads these codes.</p>
+      </div>
+      <div class="row" style="margin-left:auto">
+        <label class="row" style="gap:6px">
+          <span class="small muted nowrap">Copies of each</span>
+          <input id="copies" type="number" min="1" max="40" value="1" style="width:70px;padding:6px 8px">
+        </label>
+        <button class="btn" id="refresh">Reload</button>
+        <button class="btn primary" id="printSheet">Print sheet</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="label-grid" id="sheet" style="margin-top:14px">
+    <p class="muted small">Loading…</p>
+  </div>
+
+  <p class="center tiny muted no-print" style="margin-top:18px">Stall POS <span data-version></span></p>
+</main>
+
+<script src="/static/common.js?v=2"></script>
+<script>
+  mountTopbar("/labels");
+  loadConfig();
+
+  async function load() {
+    const sheet = $("#sheet");
+    sheet.setAttribute("aria-busy", "true");
+    try {
+      const items = await api("/api/products");
+      if (!items.length) {
+        sheet.innerHTML = '<p class="muted small">Add items first on the Products page.</p>';
+        return;
+      }
+      const copies = Math.max(1, Math.min(40, Number($("#copies").value) || 1));
+      $("#copies").value = copies;
+      const many = [];
+      items.forEach((p) => { for (let i = 0; i < copies; i++) many.push(p); });
+      sheet.innerHTML = many.map((p) => `
+        <div class="label-card">
+          <img src="/api/qr/${encodeURIComponent(p.code)}.svg" alt="QR for ${esc(p.code)}" loading="lazy">
+          <div class="ln">${esc(p.name)}</div>
+          <div class="lp">${money(p.price)}</div>
+          <div class="lc">${esc(p.code)}</div>
+        </div>`).join("");
+      sheet.dataset.count = String(many.length);
+    } catch (e) {
+      sheet.innerHTML = '<p class="muted small">Could not load the labels. ' + esc(e.message) + "</p>";
+    } finally {
+      sheet.removeAttribute("aria-busy");
+    }
+  }
+  $("#refresh").onclick = load;
+  $("#copies").onchange = load;
+  // Wait for every QR image before the dialog opens, so no label prints blank.
+  $("#printSheet").onclick = async () => {
+    const imgs = $$("#sheet img");
+    await Promise.all(
+      imgs.map((img) =>
+        img.complete ? null : new Promise((done) => { img.onload = img.onerror = done; })
+      )
+    );
+    window.print();
+  };
+  load();
+</script>
+</body>
+</html>

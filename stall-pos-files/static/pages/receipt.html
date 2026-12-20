@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receipt · Stall POS</title>
+<link rel="stylesheet" href="/static/app.css?v=2">
+</head>
+<body>
+
+<div class="receipt-actions no-print">
+  <button class="btn primary" id="printBtn">Print</button>
+  <a class="btn" id="pdfBtn">Download PDF</a>
+  <a class="btn" id="a4Btn">A4 version</a>
+  <a class="btn" href="/counter">Back to counter</a>
+  <button class="btn danger" id="voidBtn" style="margin-left:auto">Void bill</button>
+</div>
+
+<main class="wrap" style="max-width:720px">
+  <div class="paper" id="paper">
+    <p class="muted small center">Loading receipt…</p>
+  </div>
+  <p class="center tiny muted no-print" style="margin-top:14px">Stall POS <span data-version></span></p>
+</main>
+
+<div id="toast"></div>
+<script src="/static/common.js?v=2"></script>
+<script src="/static/receipt.js?v=2"></script>
+</body>
+</html>

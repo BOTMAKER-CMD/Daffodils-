@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: stall-pos
+    runtime: python
+    plan: free
+    region: singapore          # closest free region to India; change if you prefer
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.6
+      - key: STALL_NAME
+        value: Christmas Candle Fest Stall
+      - key: HOUSE_NAME
+        value: Blue House
+      - key: EVENT_NAME
+        value: Christmas Candle Fest
+      # Render asks you for these two on the deploy screen. Never commit them.
+      - key: STAFF_PIN
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      # Render generates a long random value for you.
+      - key: SECRET_KEY
+        generateValue: true
+      - key: MONGODB_DB
+        value: stall

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products · Stall POS</title>
+<link rel="stylesheet" href="/static/app.css?v=2">
+</head>
+<body>
+
+<header class="topbar" id="topbar"></header>
+
+<main class="wrap">
+
+  <div class="grid two">
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Items for sale</h2>
+        <span class="small muted" id="prodCount"></span>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr><th>Code</th><th>Item</th><th class="right">Price</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody id="prodBody"><tr><td colspan="5" class="muted small">Loading…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="card-body" style="border-top:1px solid var(--line)">
+        <p class="tiny muted" style="margin-top:0">Tap a price to change it. Archived items stay in old bills.</p>
+      </div>
+    </section>
+
+    <div class="grid" style="gap:14px">
+      <section class="card">
+        <div class="card-head"><h2>Add an item</h2></div>
+        <div class="card-body">
+          <form id="addForm">
+            <label class="field">
+              <span>Item name</span>
+              <input id="pName" maxlength="80" placeholder="e.g. Chocolate Brownie" required>
+            </label>
+            <label class="field">
+              <span>Price in ₹</span>
+              <input id="pPrice" type="number" min="0" step="0.50" placeholder="60" required>
+            </label>
+            <label class="field">
+              <span>Code (leave blank to auto-generate)</span>
+              <input id="pCode" placeholder="P007" autocapitalize="characters">
+            </label>
+            <button class="btn primary big" type="submit">Add item</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Reviews</h2>
+          <span class="small muted" id="revPending"></span>
+        </div>
+        <div class="card-body" id="revList" style="padding-top:4px">
+          <p class="muted small">Loading…</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>Data</h2></div>
+        <div class="card-body">
+          <p class="small muted" style="margin-top:0">Download a copy before you close the stall. Keep it safe.</p>
+          <div class="grid" style="gap:8px">
+            <a class="btn" href="/api/export.csv">Sales as CSV (opens in Excel)</a>
+            <a class="btn" href="/api/backup.json">Full backup (JSON)</a>
+            <a class="btn" href="/labels">Print QR labels</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <p class="center tiny muted" style="margin-top:18px">Stall POS <span data-version></span></p>
+</main>
+
+<div id="toast"></div>
+<script src="/static/common.js?v=2"></script>
+<script src="/static/admin.js?v=2"></script>
+</body>
+</html>

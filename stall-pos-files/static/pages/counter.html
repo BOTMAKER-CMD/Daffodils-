@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counter · Stall POS</title>
+<link rel="stylesheet" href="/static/app.css?v=2">
+</head>
+<body>
+
+<header class="topbar" id="topbar"></header>
+
+<main class="wrap">
+
+  <div class="grid cols-4" style="margin-bottom:14px">
+    <div class="card stat">
+      <div class="label">Revenue today</div>
+      <div class="value" id="statTotal">₹0.00</div>
+      <div class="sub" id="statBills">0 bills</div>
+    </div>
+    <div class="card stat">
+      <div class="label">Items sold</div>
+      <div class="value" id="statItems">0</div>
+      <div class="sub">pieces today</div>
+    </div>
+    <div class="card stat">
+      <div class="label">Average bill</div>
+      <div class="value" id="statAvg">₹0.00</div>
+      <div class="sub">per customer</div>
+    </div>
+    <div class="card stat">
+      <div class="label">All-time total</div>
+      <div class="value" id="statAll">₹0.00</div>
+      <div class="sub" id="statAllBills">0 bills</div>
+    </div>
+  </div>
+
+  <div class="grid two">
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Add items</h2>
+        <span class="small muted" id="itemCount"></span>
+      </div>
+      <div class="card-body">
+        <input id="search" placeholder="Search item, or scan / type a code and press Enter" autocomplete="off">
+        <div class="tiles" id="tiles" style="margin-top:12px">
+          <p class="muted small">Loading…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="position:sticky;top:64px">
+      <div class="card-head">
+        <h2>Current bill</h2>
+        <button class="btn sm ghost" id="clearBtn">Clear</button>
+      </div>
+      <div class="card-body">
+
+        <div id="cartBox">
+          <div id="cart" class="small muted">No items yet. Tap an item on the left.</div>
+          <div class="total-row">
+            <span class="t">Total</span>
+            <span class="v" id="cartTotal">₹0.00</span>
+          </div>
+          <label class="field" style="margin-top:8px">
+            <span>Note (optional)</span>
+            <input id="note" maxlength="120" placeholder="e.g. table 3, extra ketchup">
+          </label>
+          <button class="btn primary big" id="payBtn" disabled>Complete sale</button>
+          <p class="tiny muted center" style="margin-bottom:0">Records the bill and opens the receipt.</p>
+        </div>
+
+        <div id="doneBox" class="hidden">
+          <div class="center" style="padding:6px 0 12px">
+            <div class="badge ok">Sale recorded</div>
+            <div style="font-size:30px;font-weight:700;margin-top:8px" id="doneTotal">₹0.00</div>
+            <div class="small muted" id="doneBill">Bill #0001</div>
+          </div>
+          <div class="grid" style="gap:8px">
+            <a class="btn" id="print80" target="_blank" rel="noopener">Print 80mm receipt</a>
+            <a class="btn" id="printA4" target="_blank" rel="noopener">Print A4 receipt</a>
+            <a class="btn" id="pdfLink" target="_blank" rel="noopener">Download PDF</a>
+            <button class="btn primary" id="newBill">Start new bill</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:14px">
+    <div class="card-head">
+      <h2>Live sales</h2>
+      <div class="row">
+        <span class="badge ok" id="liveDot">live</span>
+        <a class="btn sm" href="/api/export.csv">Export CSV</a>
+      </div>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="table-cards">
+        <thead>
+          <tr><th>Bill</th><th>Time</th><th>Items</th><th class="right">Total</th><th>Source</th><th></th></tr>
+        </thead>
+        <tbody id="salesBody">
+          <tr><td colspan="6" class="muted small">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="center tiny muted" style="margin-top:18px">
+    <a href="/scan">Open the phone scanner</a> &middot; <a href="/labels">Print QR labels</a> &middot; Stall POS <span data-version></span>
+  </p>
+</main>
+
+<div id="toast"></div>
+<script src="/static/common.js?v=2"></script>
+<script src="/static/counter.js?v=2"></script>
+</body>
+</html>
